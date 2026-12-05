@@ -388,6 +388,13 @@
     line-height: 1.35;
   }
 
+  .product-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+
   .sizes-row {
     display: flex;
     flex-wrap: wrap;
@@ -644,6 +651,13 @@
     margin-top: 2px;
   }
 
+  .cart-item-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
   .cart-item-sub {
     font-size: 12px;
     color: var(--primary-deep);
@@ -858,7 +872,7 @@
 <script>
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=0&single=true&output=csv";
 const SHEETS_SETTINGS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=1180764175&single=true&output=csv";
-const CACHE_KEY = "elita_alsham_sheet_cache_v2";
+const CACHE_KEY = "elita_alsham_sheet_cache_v3";
 const CART_STORAGE_KEY = "elita_alsham_cart_v1";
 const LANG_STORAGE_KEY = "elita_alsham_lang_v1";
 
@@ -1062,6 +1076,13 @@ function getLocalizedLabel(arVal, enVal) {
   return currentLang === 'en' ? (en || ar) : (ar || en);
 }
 
+function getItemDescription(item) {
+  if (!item) return '';
+  const descAr = (item.desc_ar || '').trim();
+  const descEn = (item.desc_en || '').trim();
+  return currentLang === 'en' ? (descEn || descAr) : (descAr || descEn);
+}
+
 function getSizeDisplayName(sizeKey) {
   const cfg = SIZE_LABELS[sizeKey];
   if (!cfg) return '';
@@ -1189,7 +1210,7 @@ function parseCsvRows(csvText) {
   let cell = '';
   let inQuotes = false;
 
-  const cleanText = String(csvText || '').replace(/^\uFEFF/, '');
+  const cleanText = String(csvText || '').replace(/^﻿/, '');
   for (let i = 0; i < cleanText.length; i++) {
     const ch = cleanText[i];
     const next = cleanText[i + 1];
@@ -1204,8 +1225,12 @@ function parseCsvRows(csvText) {
     } else if (ch === ',' && !inQuotes) {
       row.push(cell.trim());
       cell = '';
-    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-      if (ch === '\r' && next === '\n') i++;
+    } else if ((ch === '
+' || ch === '
+') && !inQuotes) {
+      if (ch === '
+' && next === '
+') i++;
       row.push(cell.trim());
       if (row.some(v => v !== '')) rows.push(row);
       row = [];
@@ -1282,6 +1307,8 @@ function csvToCategories(csvText) {
   const cSmall = idxOf(['price_small', 'small_price', 'small'], -1);
   const cMedium = idxOf(['price_medium', 'medium_price', 'medium'], -1);
   const cLarge = idxOf(['price_large', 'large_price', 'large'], -1);
+  const cDescAr = idxOf(['desc_ar', 'description_ar', 'desc', 'description', 'details_ar', 'details'], -1);
+  const cDescEn = idxOf(['desc_en', 'description_en', 'details_en'], -1);
 
   const catMap = new Map();
 
@@ -1314,6 +1341,8 @@ function csvToCategories(csvText) {
       const itemId = getCol(cItemId) || `${catId}-${r}`;
       const img = getCol(cImg);
       const basePrice = parsePriceNum(getCol(cPrice)) || 0;
+      const descAr = getCol(cDescAr);
+      const descEn = getCol(cDescEn);
 
       const sizes = {};
       const pSmall = parsePriceNum(getCol(cSmall));
@@ -1332,6 +1361,8 @@ function csvToCategories(csvText) {
         id: itemId,
         ar: itemAr || itemEn,
         en: itemEn || itemAr,
+        desc_ar: descAr,
+        desc_en: descEn,
         price: defaultPrice,
         sizes: hasSizes ? sizes : null,
         img
@@ -1449,15 +1480,17 @@ function buildMenu() {
       const sizeKey = item.sizes ? (selectedSizeByItem[item.id] || Object.keys(item.sizes)[0]) : 'standard';
       const displayPrice = getItemActivePrice(item, sizeKey);
       const itemTitle = getLocalizedLabel(item.ar, item.en);
+      const itemDesc = getItemDescription(item);
 
       const card = document.createElement('article');
       card.className = 'product-card';
-      card.dataset.search = `${item.ar} ${item.en || ''} ${cat.ar} ${cat.en || ''}`.toLowerCase();
+      card.dataset.search = `${item.ar} ${item.en || ''} ${item.desc_ar || ''} ${item.desc_en || ''} ${cat.ar} ${cat.en || ''}`.toLowerCase();
       card.innerHTML = `
         ${buildThumbHtml(item, cat)}
         <div class="product-body">
           <div>
             <h3 class="product-title">${escapeAttr(itemTitle)}</h3>
+            ${itemDesc ? `<p class="product-desc">${escapeAttr(itemDesc)}</p>` : ''}
           </div>
           ${buildSizesHtml(item)}
           <div class="product-footer">
@@ -1598,6 +1631,7 @@ function renderCartModalList() {
     const unitPrice = getItemActivePrice(item, sizeKey);
     const title = getLocalizedLabel(item.ar, item.en);
     const sizeLabel = (sizeKey !== 'standard') ? getSizeDisplayName(sizeKey) : '';
+    const itemDesc = getItemDescription(item);
 
     const row = document.createElement('div');
     row.className = 'cart-item-row';
@@ -1605,6 +1639,7 @@ function renderCartModalList() {
       <div>
         <div class="cart-item-name">${escapeAttr(title)}</div>
         ${sizeLabel ? `<div class="cart-item-size">${escapeAttr(sizeLabel)}</div>` : ''}
+        ${itemDesc ? `<div class="cart-item-desc">${escapeAttr(itemDesc)}</div>` : ''}
         <div class="cart-item-sub">${unitPrice} ${escapeAttr(cur)} × ${qty} = ${unitPrice * qty} ${escapeAttr(cur)}</div>
       </div>
       <div class="qty-box">
@@ -1729,7 +1764,11 @@ sendWhatsappBtn.addEventListener('click', () => {
     const unitPrice = getItemActivePrice(item, sizeKey);
     const title = getLocalizedLabel(item.ar, item.en);
     const sizeLabel = (sizeKey !== 'standard') ? ` - ${getSizeDisplayName(sizeKey)}` : '';
+    const itemDesc = getItemDescription(item);
     lines.push(`${idxNum}. ${title}${sizeLabel} (${qty} × ${unitPrice}) = *${unitPrice * qty} ${cur}*`);
+    if (itemDesc) {
+      lines.push(`   _${itemDesc}_`);
+    }
   });
 
   lines.push('━━━━━━━━━━━━━━');
@@ -1739,7 +1778,8 @@ sendWhatsappBtn.addEventListener('click', () => {
     lines.push(t.waNotes(notes));
   }
 
-  const msg = encodeURIComponent(lines.join('\n'));
+  const msg = encodeURIComponent(lines.join('
+'));
   const waUrl = `https://wa.me/${waPhone}?text=${msg}`;
   window.open(waUrl, '_blank');
 

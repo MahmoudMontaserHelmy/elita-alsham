@@ -1,26 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>قائمة الطعام والطلب | Restaurant Menu</title>
+<title>إيليتا الشام | Digital Menu</title>
 <style>
   :root {
     --ink: #1C1B1A;
     --muted: #67625D;
-    --bg: #FBF8F3;
+    --bg: #FAF7F5;
     --card: #FFFFFF;
-    --strip: #F8ECE3;
+    --strip: #F3ECE7;
     --line: #EAE0D5;
-    --primary: #E05A36;
-    --primary-deep: #C04221;
-    --secondary: #15332C;
-    --secondary-soft: #224B41;
+    --primary: #C93B2B;
+    --primary-deep: #9E271A;
+    --secondary: #1C1917;
+    --secondary-soft: #2D2825;
     --gold: #E59A45;
-    --wa: #1E9E52;
-    --wa-deep: #167D40;
-    --shadow: 0 8px 24px rgba(21, 51, 44, 0.08);
+    --wa: #16A34A;
+    --wa-deep: #12823B;
+    --shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
   }
 
   * {
@@ -42,20 +41,19 @@
     margin: 0 auto;
     min-height: 100vh;
     background: var(--bg);
-    box-shadow: 0 12px 40px rgba(21, 51, 44, 0.10);
+    box-shadow: 0 12px 40px rgba(28, 25, 23, 0.10);
     padding-bottom: 84px;
   }
 
-  /* Header */
   .menu-header {
     position: relative;
     text-align: center;
     padding: 20px 18px 22px;
     color: #fff;
     background:
-      radial-gradient(circle at 14% 12%, rgba(224, 90, 54, 0.34), transparent 46%),
+      radial-gradient(circle at 14% 12%, rgba(201, 59, 43, 0.34), transparent 46%),
       radial-gradient(circle at 86% 88%, rgba(229, 154, 69, 0.22), transparent 48%),
-      linear-gradient(135deg, #122B25 0%, #1F473E 52%, #10241F 100%);
+      linear-gradient(135deg, #161312 0%, #26211E 52%, #120F0E 100%);
     border-bottom: 3px solid rgba(229, 154, 69, 0.4);
   }
 
@@ -133,7 +131,7 @@
 
   .lang-btn.is-active {
     background: var(--gold);
-    color: #122B25;
+    color: #161312;
   }
 
   .brand-identity {
@@ -173,7 +171,7 @@
     margin: 8px auto 0;
     padding: 5px 14px;
     border-radius: 999px;
-    background: rgba(30, 158, 82, 0.22);
+    background: rgba(22, 163, 74, 0.22);
     border: 1px solid rgba(86, 224, 141, 0.55);
     color: #A8F5C6;
     font-size: 13px;
@@ -190,7 +188,7 @@
 
   .menu-header p {
     font-size: 13px;
-    color: #D7E5E1;
+    color: #E2DCD7;
   }
 
   .search-wrap {
@@ -244,7 +242,7 @@
     background: var(--strip);
     border-bottom: 1px solid var(--line);
     padding: 10px 12px;
-    box-shadow: 0 4px 12px rgba(21, 51, 44, 0.06);
+    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
   }
 
   .categories-track {
@@ -286,7 +284,7 @@
     background: var(--secondary);
     border-color: var(--secondary);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(21, 51, 44, 0.2);
+    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.2);
   }
 
   .products-area {
@@ -341,7 +339,7 @@
 
   .product-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(21, 51, 44, 0.12);
+    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.12);
   }
 
   .product-thumb {
@@ -368,7 +366,7 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background: rgba(21, 51, 44, 0.85);
+    background: rgba(28, 25, 23, 0.85);
     color: #fff;
     font-size: 10px;
     font-weight: 700;
@@ -502,7 +500,6 @@
     display: none;
   }
 
-  /* Fixed bottom cart bar */
   .cart-bar {
     position: fixed;
     bottom: 0;
@@ -517,7 +514,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 -8px 24px rgba(18, 43, 37, 0.24);
+    box-shadow: 0 -8px 24px rgba(28, 25, 23, 0.24);
     z-index: 60;
     cursor: pointer;
     border-top: 1px solid rgba(229, 154, 69, 0.45);
@@ -556,7 +553,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(16, 36, 31, 0.62);
+    background: rgba(28, 25, 23, 0.62);
     z-index: 80;
     display: none;
     align-items: flex-end;
@@ -754,7 +751,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 8px 20px rgba(30, 158, 82, 0.28);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
     transition: background 0.18s;
   }
 
@@ -870,9 +867,9 @@
 <script>
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=0&single=true&output=csv";
 const SHEETS_SETTINGS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=1180764175&single=true&output=csv";
-const CACHE_KEY = "elita_alsham_menu_cache_v1";
-const CART_STORAGE_KEY = "elita_alsham_menu_cart_v1";
-const LANG_STORAGE_KEY = "elita_alsham_menu_lang_v1";
+const CACHE_KEY = "elita_alsham_sheet_cache_v1";
+const CART_STORAGE_KEY = "elita_alsham_cart_v1";
+const LANG_STORAGE_KEY = "elita_alsham_lang_v1";
 
 const SIZE_LABELS = {
   small: { ar: "صغير", en: "Small" },
@@ -889,7 +886,7 @@ const UI_TEXT = {
     headerWaGreeting: (name) => `مرحباً ${name}، أود الاستفسار عن المنيو.`,
     searchPlaceholder: "ابحث عن صنف...",
     emptySearch: "لا توجد أصناف مطابقة لبحثك حالياً.",
-    emptyMenu: "لا توجد أصناف مضافة حالياً.",
+    emptyMenu: "لا توجد أصناف مضافة في الشيت حالياً.",
     itemUnit: "صنف",
     addBtn: "+ أضف",
     cartCta: "عرض السلة وإرسال الطلب ←",
@@ -927,7 +924,7 @@ const UI_TEXT = {
     headerWaGreeting: (name) => `Hello ${name}, I would like to ask about your menu.`,
     searchPlaceholder: "Search for an item...",
     emptySearch: "No matching items found.",
-    emptyMenu: "No items available right now.",
+    emptyMenu: "No items available in the sheet yet.",
     itemUnit: "items",
     addBtn: "+ Add",
     cartCta: "View Cart & Send Order →",
@@ -960,37 +957,34 @@ const UI_TEXT = {
   }
 };
 
-const FALLBACK_DATA = {
-  settings: {
-    whatsapp: "201064280870",
-    whatsappHeaderUrl: "",
-    logoUrl: "",
-    defaultLang: "ar",
-    restaurantNameAr: "إيليتا الشام",
-    restaurantNameEn: "Elita Al-Sham",
-    restaurantSubtitleAr: "اختر أصنافك وأرسل طلبك مباشرة عبر واتساب",
-    restaurantSubtitleEn: "Pick your items and send your order on WhatsApp",
-    badgeAr: "✦ قائمة الطعام الرقمية ✦",
-    badgeEn: "✦ DIGITAL MENU ✦",
-    currencyAr: "ج.م",
-    currencyEn: "EGP",
-    colors: {
-      primary: "#E05A36",
-      primaryDeep: "#C04221",
-      secondary: "#15332C",
-      bg: "#FBF8F3",
-      card: "#FFFFFF",
-      strip: "#F8ECE3",
-      wa: "#1E9E52"
-    }
-  },
-  categories: []
+const DEFAULT_SETTINGS = {
+  whatsapp: "201064280870",
+  whatsappHeaderUrl: "1064280870",
+  logoUrl: "",
+  defaultLang: "ar",
+  restaurantNameAr: "إيليتا الشام",
+  restaurantNameEn: "Elita Al-Sham",
+  restaurantSubtitleAr: "اختر أصنافك وأرسل طلبك مباشرة عبر واتساب",
+  restaurantSubtitleEn: "Pick your items and send your order directly via WhatsApp",
+  badgeAr: "✦ قائمة الطعام الرقمية ✦",
+  badgeEn: "✦ DIGITAL MENU ✦",
+  currencyAr: "ج.م",
+  currencyEn: "EGP",
+  colors: {
+    primary: "#C93B2B",
+    primaryDeep: "#9E271A",
+    secondary: "#1C1917",
+    bg: "#FAF7F5",
+    card: "#FFFFFF",
+    strip: "#F3ECE7",
+    wa: "#16A34A"
+  }
 };
 
 const urlParams = new URLSearchParams(window.location.search);
 const TABLE_NAME = (urlParams.get('table') || urlParams.get('t') || '').trim();
 
-let APP_SETTINGS = { ...FALLBACK_DATA.settings, colors: { ...FALLBACK_DATA.settings.colors } };
+let APP_SETTINGS = { ...DEFAULT_SETTINGS, colors: { ...DEFAULT_SETTINGS.colors } };
 let MENU_DATA = [];
 let ITEMS_MAP = {};
 let cart = {};
@@ -1032,8 +1026,8 @@ function getCurrency() {
 
 function getRestaurantName() {
   return currentLang === 'en'
-    ? (APP_SETTINGS.restaurantNameEn || APP_SETTINGS.restaurantNameAr || 'Restaurant Menu')
-    : (APP_SETTINGS.restaurantNameAr || 'منيو المطعم');
+    ? (APP_SETTINGS.restaurantNameEn || APP_SETTINGS.restaurantNameAr || 'Elita Al-Sham')
+    : (APP_SETTINGS.restaurantNameAr || 'إيليتا الشام');
 }
 
 function getRestaurantSubtitle() {
@@ -1075,10 +1069,7 @@ function getHeaderWhatsappUrl() {
 function getLocalizedLabel(arVal, enVal) {
   const ar = (arVal || '').trim();
   const en = (enVal || '').trim();
-  if (currentLang === 'en') {
-    return en || ar;
-  }
-  return ar || en;
+  return currentLang === 'en' ? (en || ar) : (ar || en);
 }
 
 function getSizeDisplayName(sizeKey) {
@@ -1208,7 +1199,7 @@ function parseCsvRows(csvText) {
   let cell = '';
   let inQuotes = false;
 
-  const cleanText = csvText.replace(/^\uFEFF/, '');
+  const cleanText = String(csvText || '').replace(/^\uFEFF/, '');
   for (let i = 0; i < cleanText.length; i++) {
     const ch = cleanText[i];
     const next = cleanText[i + 1];
@@ -1260,7 +1251,7 @@ function csvToSettings(csvText, currentSettings) {
   for (let r = startRow; r < rows.length; r++) {
     const key = (rows[r][0] || '').trim();
     const val = (rows[r][1] || '').trim();
-    if (!key) continue;
+    if (!key || !val) continue;
 
     if (key in next.colors) {
       next.colors[key] = val;
@@ -1430,6 +1421,7 @@ function buildMenu() {
     categoriesSticky.style.display = 'none';
     emptySearch.style.display = 'block';
     emptySearch.textContent = t.emptyMenu;
+    updateCartUI();
     return;
   }
 
@@ -1775,7 +1767,7 @@ function readLocalCache() {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+    if (parsed && Array.isArray(parsed.categories)) {
       return parsed;
     }
   } catch (e) {}
@@ -1811,9 +1803,9 @@ async function loadMenuSource() {
     const cached = readLocalCache();
     if (cached) {
       APP_SETTINGS = {
-        ...FALLBACK_DATA.settings,
+        ...DEFAULT_SETTINGS,
         ...(cached.settings || {}),
-        colors: { ...FALLBACK_DATA.settings.colors, ...((cached.settings && cached.settings.colors) || {}) }
+        colors: { ...DEFAULT_SETTINGS.colors, ...((cached.settings && cached.settings.colors) || {}) }
       };
       MENU_DATA = cached.categories;
       initSavedLang();
@@ -1833,7 +1825,7 @@ async function loadMenuSource() {
           updated = true;
         }
       } catch (err) {
-        console.warn('Settings CSV fallback:', err);
+        console.warn('Settings CSV fetch error:', err);
       }
     }
 
@@ -1841,16 +1833,14 @@ async function loadMenuSource() {
       try {
         const sep = SHEETS_CSV_URL.includes('?') ? '&' : '?';
         const csvRes = await fetch(`${SHEETS_CSV_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-        if (!csvRes.ok) throw new Error('Failed to fetch Google Sheets CSV');
-        const csvText = await csvRes.text();
-        const sheetCats = csvToCategories(csvText);
-        if (Array.isArray(sheetCats) && sheetCats.length > 0) {
-          MENU_DATA = sheetCats;
+        if (csvRes.ok) {
+          const csvText = await csvRes.text();
+          MENU_DATA = csvToCategories(csvText);
           writeLocalCache(APP_SETTINGS, MENU_DATA);
           updated = true;
         }
       } catch (err) {
-        console.warn('Using cached/fallback data due to CSV error:', err);
+        console.warn('Menu CSV fetch error:', err);
       }
     }
 

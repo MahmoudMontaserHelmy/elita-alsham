@@ -872,7 +872,7 @@
 <script>
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=0&single=true&output=csv";
 const SHEETS_SETTINGS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=1180764175&single=true&output=csv";
-const CACHE_KEY = "elita_alsham_sheet_cache_v3";
+const CACHE_KEY = "elita_alsham_sheet_cache_v4";
 const CART_STORAGE_KEY = "elita_alsham_cart_v1";
 const LANG_STORAGE_KEY = "elita_alsham_lang_v1";
 
@@ -1210,7 +1210,7 @@ function parseCsvRows(csvText) {
   let cell = '';
   let inQuotes = false;
 
-  const cleanText = String(csvText || '').replace(/^﻿/, '');
+  const cleanText = String(csvText || '').replace(/^\uFEFF/, '');
   for (let i = 0; i < cleanText.length; i++) {
     const ch = cleanText[i];
     const next = cleanText[i + 1];
@@ -1225,12 +1225,8 @@ function parseCsvRows(csvText) {
     } else if (ch === ',' && !inQuotes) {
       row.push(cell.trim());
       cell = '';
-    } else if ((ch === '
-' || ch === '
-') && !inQuotes) {
-      if (ch === '
-' && next === '
-') i++;
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && next === '\n') i++;
       row.push(cell.trim());
       if (row.some(v => v !== '')) rows.push(row);
       row = [];
@@ -1244,6 +1240,10 @@ function parseCsvRows(csvText) {
     if (row.some(v => v !== '')) rows.push(row);
   }
   return rows;
+}
+
+function normalizeHeader(h) {
+  return String(h || '').toLowerCase().trim().replace(/\s+/g, '_');
 }
 
 function slugifyId(str, fallback) {
@@ -1260,7 +1260,7 @@ function csvToSettings(csvText, currentSettings) {
     colors: { ...(currentSettings.colors || {}) }
   };
 
-  const headers = rows[0].map(h => h.toLowerCase().trim());
+  const headers = rows[0].map(normalizeHeader);
   const startRow = (headers[0] === 'key' || headers[1] === 'value') ? 1 : 0;
 
   for (let r = startRow; r < rows.length; r++) {
@@ -1286,10 +1286,10 @@ function csvToCategories(csvText) {
   const rows = parseCsvRows(csvText);
   if (rows.length < 2) return [];
 
-  const headers = rows[0].map(h => h.toLowerCase().trim());
+  const headers = rows[0].map(normalizeHeader);
   const idxOf = (names, fallbackIdx) => {
     for (const name of names) {
-      const idx = headers.indexOf(name);
+      const idx = headers.indexOf(normalizeHeader(name));
       if (idx !== -1) return idx;
     }
     return fallbackIdx;
@@ -1778,8 +1778,7 @@ sendWhatsappBtn.addEventListener('click', () => {
     lines.push(t.waNotes(notes));
   }
 
-  const msg = encodeURIComponent(lines.join('
-'));
+  const msg = encodeURIComponent(lines.join('\n'));
   const waUrl = `https://wa.me/${waPhone}?text=${msg}`;
   window.open(waUrl, '_blank');
 
@@ -1796,7 +1795,7 @@ function readLocalCache() {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.categories)) {
+    if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
       return parsed;
     }
   } catch (e) {}
@@ -1805,7 +1804,9 @@ function readLocalCache() {
 
 function writeLocalCache(settings, categories) {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ settings, categories }));
+    if (Array.isArray(categories) && categories.length > 0) {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ settings, categories }));
+    }
   } catch (e) {}
 }
 
@@ -1820,7 +1821,7 @@ function initSavedLang() {
   currentLang = (APP_SETTINGS.defaultLang === 'en') ? 'en' : 'ar';
 }
 
-function fetchWithTimeout(url, ms = 4000) {
+function fetchWithTimeout(url, ms = 5000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
   const sep = url.includes('?') ? '&' : '?';
@@ -1861,14 +1862,21 @@ async function loadMenuSource() {
 
     if (setRes.status === 'fulfilled' && setRes.value && setRes.value.ok) {
       const setCsv = await setRes.value.text();
-      APP_SETTINGS = csvToSettings(setCsv, APP_SETTINGS);
-      updated = true;
+      if (!/^\s*<!doctype html/i.test(setCsv)) {
+        APP_SETTINGS = csvToSettings(setCsv, APP_SETTINGS);
+        updated = true;
+      }
     }
 
     if (menuRes.status === 'fulfilled' && menuRes.value && menuRes.value.ok) {
       const csvText = await menuRes.value.text();
-      MENU_DATA = csvToCategories(csvText);
-      updated = true;
+      if (!/^\s*<!doctype html/i.test(csvText)) {
+        const parsedCats = csvToCategories(csvText);
+        if (parsedCats.length > 0) {
+          MENU_DATA = parsedCats;
+          updated = true;
+        }
+      }
     }
 
     if (updated) {

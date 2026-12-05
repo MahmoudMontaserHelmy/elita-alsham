@@ -8,18 +8,18 @@
   :root {
     --ink: #1C1B1A;
     --muted: #67625D;
-    --bg: #FAF7F5;
+    --bg: #F9F6F0;
     --card: #FFFFFF;
-    --strip: #F3ECE7;
-    --line: #EAE0D5;
-    --primary: #C93B2B;
-    --primary-deep: #9E271A;
-    --secondary: #1C1917;
-    --secondary-soft: #2D2825;
-    --gold: #E59A45;
+    --strip: #EFE8DC;
+    --line: #E3D8C6;
+    --primary: #B4833E;
+    --primary-deep: #8F6327;
+    --secondary: #124E3A;
+    --secondary-soft: #1B684E;
+    --gold: #D4A45A;
     --wa: #16A34A;
     --wa-deep: #12823B;
-    --shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+    --shadow: 0 8px 24px rgba(18, 78, 58, 0.08);
   }
 
   * {
@@ -30,7 +30,7 @@
 
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #F4EFE8;
+    background: #F2ECE1;
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -41,7 +41,7 @@
     margin: 0 auto;
     min-height: 100vh;
     background: var(--bg);
-    box-shadow: 0 12px 40px rgba(28, 25, 23, 0.10);
+    box-shadow: 0 12px 40px rgba(18, 78, 58, 0.10);
     padding-bottom: 84px;
   }
 
@@ -51,10 +51,10 @@
     padding: 20px 18px 22px;
     color: #fff;
     background:
-      radial-gradient(circle at 14% 12%, rgba(201, 59, 43, 0.34), transparent 46%),
-      radial-gradient(circle at 86% 88%, rgba(229, 154, 69, 0.22), transparent 48%),
-      linear-gradient(135deg, #161312 0%, #26211E 52%, #120F0E 100%);
-    border-bottom: 3px solid rgba(229, 154, 69, 0.4);
+      radial-gradient(circle at 14% 12%, rgba(212, 164, 90, 0.28), transparent 46%),
+      radial-gradient(circle at 86% 88%, rgba(22, 163, 74, 0.20), transparent 48%),
+      linear-gradient(135deg, #0E3D2D 0%, #124E3A 55%, #0A2C20 100%);
+    border-bottom: 3px solid rgba(212, 164, 90, 0.45);
   }
 
   .header-top-bar {
@@ -72,8 +72,8 @@
     justify-content: center;
     padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(229, 154, 69, 0.16);
-    border: 1px solid rgba(229, 154, 69, 0.4);
+    background: rgba(212, 164, 90, 0.16);
+    border: 1px solid rgba(212, 164, 90, 0.45);
     color: var(--gold);
     font-size: 11.5px;
     font-weight: 700;
@@ -131,7 +131,7 @@
 
   .lang-btn.is-active {
     background: var(--gold);
-    color: #161312;
+    color: #102A20;
   }
 
   .brand-identity {
@@ -147,7 +147,7 @@
     height: 68px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.12);
-    border: 2px solid rgba(229, 154, 69, 0.55);
+    border: 2px solid rgba(212, 164, 90, 0.6);
     display: none;
     align-items: center;
     justify-content: center;
@@ -242,7 +242,7 @@
     background: var(--strip);
     border-bottom: 1px solid var(--line);
     padding: 10px 12px;
-    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
+    box-shadow: 0 4px 12px rgba(18, 78, 58, 0.06);
   }
 
   .categories-track {
@@ -284,19 +284,11 @@
     background: var(--secondary);
     border-color: var(--secondary);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.2);
+    box-shadow: 0 4px 12px rgba(18, 78, 58, 0.2);
   }
 
   .products-area {
     padding: 16px 14px;
-  }
-
-  .loading-box {
-    text-align: center;
-    padding: 36px 16px;
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 14px;
   }
 
   .category-section {
@@ -305,7 +297,7 @@
 
   .category-section.is-active {
     display: block;
-    animation: fadeIn 0.22s ease;
+    animation: fadeIn 0.2s ease;
   }
 
   @keyframes fadeIn {
@@ -339,7 +331,7 @@
 
   .product-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.12);
+    box-shadow: 0 12px 28px rgba(18, 78, 58, 0.12);
   }
 
   .product-thumb {
@@ -350,7 +342,7 @@
     align-items: center;
     justify-content: center;
     font-size: 38px;
-    background: linear-gradient(135deg, #F8ECE3 0%, #EFE2D4 100%);
+    background: linear-gradient(135deg, #EFE8DC 0%, #E5DBC8 100%);
     border-bottom: 1px solid var(--line);
     overflow: hidden;
   }
@@ -366,7 +358,7 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background: rgba(28, 25, 23, 0.85);
+    background: rgba(18, 78, 58, 0.88);
     color: #fff;
     font-size: 10px;
     font-weight: 700;
@@ -514,10 +506,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 -8px 24px rgba(28, 25, 23, 0.24);
+    box-shadow: 0 -8px 24px rgba(18, 78, 58, 0.24);
     z-index: 60;
     cursor: pointer;
-    border-top: 1px solid rgba(229, 154, 69, 0.45);
+    border-top: 1px solid rgba(212, 164, 90, 0.45);
   }
 
   .cart-bar-info {
@@ -553,7 +545,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(28, 25, 23, 0.62);
+    background: rgba(18, 25, 22, 0.62);
     z-index: 80;
     display: none;
     align-items: flex-end;
@@ -801,8 +793,7 @@
   </nav>
 
   <main class="products-area" id="productsArea">
-    <div class="loading-box" id="loadingBox">جاري تحميل القائمة...</div>
-    <div class="empty-search" id="emptySearch">لا توجد أصناف مطابقة لبحثك حالياً.</div>
+    <div class="empty-search" id="emptySearch"></div>
   </main>
 </div>
 
@@ -867,7 +858,7 @@
 <script>
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=0&single=true&output=csv";
 const SHEETS_SETTINGS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF_MZPnG4pMleC1jwKhbz2wDKVkTtIXRDsmbqgUKGXhIxWMpeJNVIwu4zt9H81XZRwRDBFaqvq8dly/pub?gid=1180764175&single=true&output=csv";
-const CACHE_KEY = "elita_alsham_sheet_cache_v1";
+const CACHE_KEY = "elita_alsham_sheet_cache_v2";
 const CART_STORAGE_KEY = "elita_alsham_cart_v1";
 const LANG_STORAGE_KEY = "elita_alsham_lang_v1";
 
@@ -971,12 +962,12 @@ const DEFAULT_SETTINGS = {
   currencyAr: "ج.م",
   currencyEn: "EGP",
   colors: {
-    primary: "#C93B2B",
-    primaryDeep: "#9E271A",
-    secondary: "#1C1917",
-    bg: "#FAF7F5",
+    primary: "#B4833E",
+    primaryDeep: "#8F6327",
+    secondary: "#124E3A",
+    bg: "#F9F6F0",
     card: "#FFFFFF",
-    strip: "#F3ECE7",
+    strip: "#EFE8DC",
     wa: "#16A34A"
   }
 };
@@ -996,7 +987,6 @@ let isFetchingMenu = false;
 const categoriesSticky = document.getElementById('categoriesSticky');
 const track = document.getElementById('categoriesTrack');
 const productsArea = document.getElementById('productsArea');
-const loadingBox = document.getElementById('loadingBox');
 const searchInput = document.getElementById('menuSearch');
 const emptySearch = document.getElementById('emptySearch');
 
@@ -1410,7 +1400,6 @@ function buildSizesHtml(item) {
 }
 
 function buildMenu() {
-  loadingBox.style.display = 'none';
   track.innerHTML = '';
   productsArea.querySelectorAll('.category-section').forEach(el => el.remove());
   ITEMS_MAP = {};
@@ -1791,6 +1780,14 @@ function initSavedLang() {
   currentLang = (APP_SETTINGS.defaultLang === 'en') ? 'en' : 'ar';
 }
 
+function fetchWithTimeout(url, ms = 4000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  const sep = url.includes('?') ? '&' : '?';
+  return fetch(`${url}${sep}_t=${Date.now()}`, { cache: 'no-store', signal: controller.signal })
+    .finally(() => clearTimeout(timer));
+}
+
 async function loadMenuSource() {
   if (isFetchingMenu) return;
   isFetchingMenu = true;
@@ -1811,40 +1808,31 @@ async function loadMenuSource() {
       initSavedLang();
       applyUiLanguage();
       buildMenu();
+    } else {
+      buildMenu();
     }
+
+    const [setRes, menuRes] = await Promise.allSettled([
+      SHEETS_SETTINGS_CSV_URL ? fetchWithTimeout(SHEETS_SETTINGS_CSV_URL) : Promise.resolve(null),
+      SHEETS_CSV_URL ? fetchWithTimeout(SHEETS_CSV_URL) : Promise.resolve(null)
+    ]);
 
     let updated = false;
 
-    if (SHEETS_SETTINGS_CSV_URL) {
-      try {
-        const sep = SHEETS_SETTINGS_CSV_URL.includes('?') ? '&' : '?';
-        const setRes = await fetch(`${SHEETS_SETTINGS_CSV_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-        if (setRes.ok) {
-          const setCsv = await setRes.text();
-          APP_SETTINGS = csvToSettings(setCsv, APP_SETTINGS);
-          updated = true;
-        }
-      } catch (err) {
-        console.warn('Settings CSV fetch error:', err);
-      }
+    if (setRes.status === 'fulfilled' && setRes.value && setRes.value.ok) {
+      const setCsv = await setRes.value.text();
+      APP_SETTINGS = csvToSettings(setCsv, APP_SETTINGS);
+      updated = true;
     }
 
-    if (SHEETS_CSV_URL) {
-      try {
-        const sep = SHEETS_CSV_URL.includes('?') ? '&' : '?';
-        const csvRes = await fetch(`${SHEETS_CSV_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-        if (csvRes.ok) {
-          const csvText = await csvRes.text();
-          MENU_DATA = csvToCategories(csvText);
-          writeLocalCache(APP_SETTINGS, MENU_DATA);
-          updated = true;
-        }
-      } catch (err) {
-        console.warn('Menu CSV fetch error:', err);
-      }
+    if (menuRes.status === 'fulfilled' && menuRes.value && menuRes.value.ok) {
+      const csvText = await menuRes.value.text();
+      MENU_DATA = csvToCategories(csvText);
+      updated = true;
     }
 
-    if (updated || !cached) {
+    if (updated) {
+      writeLocalCache(APP_SETTINGS, MENU_DATA);
       initSavedLang();
       applyUiLanguage();
       buildMenu();
